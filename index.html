@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Savitri Communications | Naraina Village, New Delhi</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .copy-card:hover {
+      transform: translateY(-2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- Compact Header (Keeps reviews immediately visible above the fold) -->
+  <header class="bg-gradient-to-r from-blue-700 to-indigo-700 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="text-center sm:text-left">
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+          Savitri Communications
+        </h1>
+        <p class="inline-flex items-center justify-center sm:justify-start gap-1 text-blue-100 text-xs mt-0.5">
+          <svg class="w-3.5 h-3.5 shrink-0 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>WZ-587/C, Near Holi Chowk, Naraina Village, New Delhi</span>
+        </p>
+      </div>
+
+      <!-- Compact Primary CTA Button -->
+      <a
+        href="https://search.google.com/local/writereview?placeid=ChIJX1Hu1C0DDTkRaNOm2IQRq-c"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 bg-white text-blue-700 hover:bg-amber-50 active:scale-[0.98] font-bold text-sm px-4 py-2.5 rounded-xl shadow transition-all shrink-0"
+      >
+        <svg class="w-4 h-4 text-amber-500 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+        </svg>
+        <span>Write Review on Google</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-4 pb-6">
+
+    <!-- Minimal Inline Heading -->
+    <div class="flex items-center justify-between mb-3">
+      <p class="text-xs sm:text-sm font-medium text-slate-600">
+        Tap <span class="font-semibold text-blue-700">Copy Review</span> &amp; paste it on Google
+      </p>
+      <span class="text-xs font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full">
+        6 Reviews
+      </span>
+    </div>
+
+    <!-- Review Cards Grid -->
+    <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+      <!-- Cards will be rendered cleanly by JavaScript -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-xs text-slate-400">
+      <p>© Savitri Communications • WZ-587/C, Near Holi Chowk, Naraina Village, New Delhi</p>
+    </footer>
+  </main>
+
+  <!-- Floating Toast Notification (shown right after copying) -->
+  <div
+    id="copy-toast"
+    class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center justify-between gap-3 animate-pop"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="text-xs sm:text-sm">
+        <p class="font-semibold">Review Copied!</p>
+        <p class="text-slate-300 text-[11px] sm:text-xs">Now tap to paste it on Google.</p>
+      </div>
+    </div>
+    <a
+      href="https://search.google.com/local/writereview?placeid=ChIJX1Hu1C0DDTkRaNOm2IQRq-c"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-3 py-2 rounded-xl transition-colors"
+    >
+      Write Review →
+    </a>
+  </div>
+
+  <!-- Sticky Bottom Action Bar (Mobile-First) -->
+  <div
+    id="sticky-bar"
+    class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] p-3 md:hidden"
+  >
+    <div class="max-w-md mx-auto flex items-center gap-3">
+      <a
+        id="sticky-cta-btn"
+        href="https://search.google.com/local/writereview?placeid=ChIJX1Hu1C0DDTkRaNOm2IQRq-c"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all"
+      >
+        <svg class="w-4 h-4 text-amber-300 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span id="sticky-cta-text">Write Review on Google</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJX1Hu1C0DDTkRaNOm2IQRq-c';
+
+    // Review drafts data (clean text only, no category/style labels)
+    const reviews = [
+      {
+        id: 1,
+        stars: 5,
+        text: 'Naraina Village mein Savitri Communications ka experience kaafi accha raha. Fast service aur helpful staff.'
+      },
+      {
+        id: 2,
+        stars: 5,
+        text: 'Visited Savitri Communications near Holi Chowk, Naraina. Staff was polite, guided me clearly, and got the work done without unnecessary delay. Definitely a reliable spot in the area.'
+      },
+      {
+        id: 3,
+        stars: 5,
+        text: 'Holi Chowk ke paas Savitri Communications aana aasan hai aur kaam bhi time par ho gaya. Aas-paas ke logon ke liye kaafi convenient jagah hai.'
+      },
+      {
+        id: 4,
+        stars: 5,
+        text: 'Good service and fair pricing at Savitri Communications, Naraina. Convenient timings (open till 10 PM) make it easy to drop by even after work.'
+      },
+      {
+        id: 5,
+        stars: 4,
+        text: 'Overall a good experience at Savitri Communications. The staff knows their work well; peak hours mein thoda wait karna pad sakta hai, par kaam satisfactory tha.'
+      },
+      {
+        id: 6,
+        stars: 5,
+        text: "Dependable local option in Naraina Village. If you're around Holi Chowk and need quick assistance, Savitri Communications is worth checking out."
+      }
+    ];
+
+    const reviewsGrid = document.getElementById('reviews-grid');
+    const copyToast = document.getElementById('copy-toast');
+    const stickyCtaBtn = document.getElementById('sticky-cta-btn');
+    const stickyCtaText = document.getElementById('sticky-cta-text');
+    let toastTimeout = null;
+
+    // Helper to render star icons
+    function renderStars(count) {
+      let starsHtml = '';
+      for (let i = 0; i < 5; i++) {
+        const fillClass = i < count ? 'text-amber-400' : 'text-slate-200';
+        starsHtml += `
+          <svg class="w-4 h-4 ${fillClass} fill-current" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>`;
+      }
+      return starsHtml;
+    }
+
+    // Fallback copy method using textarea + execCommand for full compatibility
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Fallback silently ignored if browser blocks
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Render all 6 review cards (clean, without any category/style labels)
+    function renderCards() {
+      reviewsGrid.innerHTML = reviews.map((review) => `
+        <article
+          id="card-${review.id}"
+          class="copy-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-0.5" aria-label="${review.stars} out of 5 stars">
+                ${renderStars(review.stars)}
+              </div>
+              <span class="text-[11px] font-medium text-slate-400">#${review.id}</span>
+            </div>
+            <p class="text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+              "${review.text}"
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              data-id="${review.id}"
+              class="copy-btn flex-1 inline-flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 active:scale-[0.98] text-blue-700 font-semibold text-sm py-2.5 px-4 rounded-xl transition-all"
+            >
+              <svg class="w-4 h-4 copy-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span class="btn-label">Copy Review</span>
+            </button>
+            <a
+              href="${GOOGLE_REVIEW_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open Google Review Page"
+              class="p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50 text-slate-600 hover:text-amber-600 transition-colors"
+              aria-label="Write review on Google"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click listeners to Copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-id'));
+          const reviewObj = reviews.find((r) => r.id === id);
+          if (!reviewObj) return;
+
+          // Copy text
+          copyTextToClipboard(reviewObj.text);
+
+          // Reset all buttons first
+          document.querySelectorAll('.copy-btn').forEach((otherBtn) => {
+            otherBtn.classList.remove('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+            otherBtn.classList.add('bg-blue-50', 'text-blue-700', 'hover:bg-blue-100');
+            otherBtn.querySelector('.btn-label').textContent = 'Copy Review';
+            otherBtn.closest('article').classList.remove('border-emerald-400', 'ring-2', 'ring-emerald-100');
+          });
+
+          // Highlight current button & card
+          btn.classList.remove('bg-blue-50', 'text-blue-700', 'hover:bg-blue-100');
+          btn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+          btn.querySelector('.btn-label').textContent = 'Copied!';
+          btn.closest('article').classList.add('border-emerald-400', 'ring-2', 'ring-emerald-100');
+
+          // Highlight sticky bottom bar CTA
+          stickyCtaBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+          stickyCtaBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+          stickyCtaText.textContent = 'Now Write Review on Google →';
+
+          // Show top floating toast
+          copyToast.classList.remove('hidden');
+          if (toastTimeout) clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            copyToast.classList.add('hidden');
+          }, 5000);
+        });
+      });
+    }
+
+    // Initialize page
+    renderCards();
+  </script>
+</body>
+</html>
